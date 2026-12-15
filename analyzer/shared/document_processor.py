@@ -32,7 +32,19 @@ PANDOC_FORMAT_MAPPINGS = [
     ('.pptx', 'pptx'), ('.ppt', 'ppt'), ('.xlsx', 'xlsx'), ('.xls', 'xls'),
 ]
 
-def get_file_suffix(content_type):
+def _suffix_from_disposition(content_disposition):
+    """Prípona z hlavičky Content-Disposition (filename*=UTF-8''... alebo filename="...")."""
+    if not content_disposition:
+        return None
+    from urllib.parse import unquote
+    m = re.search(r"filename\*\s*=\s*[^']*'[^']*'([^;]+)", content_disposition, re.I) \
+        or re.search(r'filename\s*=\s*"?([^";]+)"?', content_disposition, re.I)
+    if not m:
+        return None
+    ext = os.path.splitext(unquote(m.group(1)).strip().strip('"'))[1].lower()
+    return ext if re.fullmatch(r'\.[a-z0-9]{1,5}', ext) else None
+
+def get_file_suffix(content_type, content_disposition=None):
     mime_to_suffix = {
         'application/pdf': '.pdf', 'application/msword': '.doc',
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
@@ -48,9 +60,16 @@ def get_file_suffix(content_type):
         suffix = mime_to_suffix.get(main_type, None)
         if suffix:
             return suffix
+        # minv.sk posiela súbory ako application/octet-stream, pravý názov je v Content-Disposition
+        suffix = _suffix_from_disposition(content_disposition)
+        if suffix:
+            return suffix
         else:
             print(f'Unsupported content type: {content_type}, defaulting to .bin')
             return '.bin'
+    suffix = _suffix_from_disposition(content_disposition)
+    if suffix:
+        return suffix
     print('Content type not provided, defaulting to .bin')
     return '.bin'
 
@@ -61,7 +80,7 @@ def download_document(doc_url, output_dir, output_filename_nosuffix):
         response = requests.get(doc_url, stream=True, timeout=30)
         response.raise_for_status()
         content_type = response.headers.get('Content-Type')
-        suffix = get_file_suffix(content_type)
+        suffix = get_file_suffix(content_type, response.headers.get('Content-Disposition'))
         filename = f"{output_filename_nosuffix}{suffix}"
         filepath = os.path.join(output_dir, filename)
         os.makedirs(output_dir, exist_ok=True)
