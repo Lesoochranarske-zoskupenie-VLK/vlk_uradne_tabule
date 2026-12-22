@@ -18,7 +18,9 @@ If step 1 fails, step 2 is skipped. Other scrapers are independent.
   both new and old scraped data). Set to `None` for normal operation.
 - `FORCE_DOCUMENTS_REPROCESSING` — if `True`, reprocesses documents even if their directory
   already exists in `data/docs/`.
-- `DAYS_OLD_THRESHOLD = 4` — only process documents published in the last N days.
+- `DAYS_OLD_THRESHOLD = 7` — only process documents published in the last N days. Defined inside
+  `main()` (not at the top). Documents that fail (e.g. LLM errors) are retried on later runs until
+  they fall out of this window.
 
 **Processing steps:**
 1. Load `minv_2_documents.json`, `minzp_2_documents.json` (new)

@@ -48,8 +48,9 @@ data/docs/ ──► Astro build ──► static HTML ──► GitHub Pages
 
 ## Key Design Decisions
 
-- **Data is a git submodule** — `data/` lives in a separate repository so it can be updated
-  by CI without touching main repo history.
+- **Data is a git submodule** — `data/` lives in a separate repository
+  (`Lesoochranarske-zoskupenie-VLK/vlk_uradne_tabule_data`) so it can be updated by CI without
+  touching main repo history.
 - **GIS files are not committed** — `data/protected_areas/` and `data/cadaster/` are uploaded
   as CI artifacts and synced locally via `analyzer/sync_github_data.sh`.
 - **LLM prompt is a file** — `analyzer/shared/analyze_text_document_prompt.md` is the full

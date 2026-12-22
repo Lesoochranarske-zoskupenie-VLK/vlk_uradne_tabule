@@ -6,6 +6,12 @@ Lesoochranárske zoskupenie VLK (VLK forest conservation NGO) quickly identify a
 proceedings (správne konania) affecting protected areas (chránené územia — 5th-degree protection
 and Natura 2000 territory).
 
+Repositories (GitHub org `Lesoochranarske-zoskupenie-VLK`, moved from the `michalfapso`
+personal account in Dec 2026):
+- Main: `git@github.com:Lesoochranarske-zoskupenie-VLK/vlk_uradne_tabule.git`
+- Data submodule: `git@github.com:Lesoochranarske-zoskupenie-VLK/vlk_uradne_tabule_data.git`
+- Website (GitHub Pages): https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/
+
 Two source websites are monitored:
 - **minv.sk** — Ministry of Interior district offices
 - **minzp.sk** — Ministry of Environment district offices

@@ -25,7 +25,7 @@ run_processing.py
   → load old + new scraped JSON
   → aggregate_and_transform()        unifies minv + minzp into common format
   → diff against data/docs/          skip already-processed docIds
-  → filter by date                   default: last 4 days (DAYS_OLD_THRESHOLD)
+  → filter by date                   default: last 7 days (DAYS_OLD_THRESHOLD)
   → for each new doc:
       document_processor.process_document()
         → download file (requests)

@@ -2,8 +2,8 @@
 
 ## Main Orchestrator: `daily-scrape-analyze-deploy.yml`
 
-Triggered manually (`workflow_dispatch`) or on a schedule (currently commented out —
-was `0 18 * * *` UTC = 20:00 CEST).
+Triggered manually (`workflow_dispatch`) or on a schedule: `0 18 * * *` UTC. GitHub delays
+scheduled runs heavily — in practice they start around 22:30–24:00 UTC.
 
 ```yaml
 jobs:
@@ -58,9 +58,35 @@ used by `process.yml` to get scraped data from a remote `scrape.yml` run.
 
 ## Secrets Required
 
+All are **repository secrets** (Settings → Secrets and variables → Actions), not environment
+secrets — only the Pages deploy job runs in an environment (`github-pages`), so jobs could not
+see environment secrets.
+
 | Secret | Used by |
 |---|---|
+| `GH_PAT` | All workflows — `actions/checkout` of the repo + `data` submodule; `process.yml` also pushes to both repos with it |
 | `GEMINI_API_KEY` | scrape.yml, process.yml — Gemini LLM and OCR |
 | `GIS_PROXY_URL` | process.yml — Slovak cadastral OGC proxy |
 | `GIS_PROXY_AUTH` | process.yml — Auth token for GIS proxy |
-| `GH_PAT` | process.yml — GitHub Personal Access Token for pushing to data submodule |
+| `GOOGLE_GEOCODING_API_KEY` | process.yml — geocoding fallback (`gis_geocoding.py`) |
+| `PUBLIC_CONVEX_URL` | reusable-build-deploy.yml — Convex backend URL baked into the website build |
+
+`GH_PAT` must be a fine-grained token owned by the `Lesoochranarske-zoskupenie-VLK` org with
+**Contents: Read and write** on both `vlk_uradne_tabule` and `vlk_uradne_tabule_data`. When it
+expires or is invalid, checkout fails with `could not read Username for 'https://github.com'`
+(even though the repos are public). It has an expiry date — renew it before then.
+
+## Debugging a Run
+
+- Read job logs: `gh api repos/Lesoochranarske-zoskupenie-VLK/vlk_uradne_tabule/actions/runs/<run_id>/jobs`
+  to get job ids, then `gh api .../actions/jobs/<job_id>/logs`. (Older `gh` versions lack
+  `gh auth token` and `gh run view --log` may print nothing; the raw API works.)
+- In the process job log, `Nájdených N nových dokumentov na spracovanie starých max 7 dní`
+  says how many documents were picked up.
+- **A green run does not mean documents were processed.** Per-document failures (LLM errors,
+  download errors) are caught and logged; the job still succeeds. Grep the process log for
+  `Chyba počas LLM analýzy`, `Error extracting text from PDF` and HTTP status codes. Example:
+  in Dec 2026 every document failed with Gemini `402 Payment Required` (prepaid credits
+  depleted) while the run showed green and the site got no new documents.
+- `deploy` only runs when `process` reports `data_changed`; to rebuild the site alone, trigger
+  `website-only.yml` (`gh workflow run website-only.yml -R Lesoochranarske-zoskupenie-VLK/vlk_uradne_tabule`).
