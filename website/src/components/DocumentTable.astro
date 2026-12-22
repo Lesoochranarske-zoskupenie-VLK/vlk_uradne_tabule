@@ -216,7 +216,7 @@ const allOkresy = [...new Set(allDocuments.map(doc => doc.okres).filter(Boolean)
                             <p class="text-gray-800 leading-relaxed mb-4">${a.zhrnutie || "Bez zhrnutia."}</p>
                             <div class="flex gap-4">
                                 <a href="${d.url}" target="_blank" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 cursor-pointer text-sm">📄 Pôvodný dokument</a>
-                                ${d.hasGis ? `<a href="https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://michalfapso.github.io/vlk_uradne_tabule/data/${d.docId}/gis.geojson&ext_crs=EPSG:4326" target="_blank" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 cursor-pointer text-sm">🗺️ Mapa</a>` : ''}
+                                ${d.hasGis ? `<a href="https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/data/${d.docId}/gis.geojson&ext_crs=EPSG:4326" target="_blank" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 cursor-pointer text-sm">🗺️ Mapa</a>` : ''}
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">

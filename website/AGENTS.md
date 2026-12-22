@@ -2,7 +2,7 @@
 
 Astro 5 static site + React 19 islands + Tailwind CSS 4, with an optional Convex backend for
 user authentication and document tagging. Deployed to GitHub Pages at
-`https://michalfapso.github.io/vlk_uradne_tabule/`.
+`https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/`.
 
 ## Dev Commands (run from `./website/`)
 

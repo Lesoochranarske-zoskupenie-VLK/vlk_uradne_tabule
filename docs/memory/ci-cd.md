@@ -37,7 +37,7 @@ jobs:
 - Only runs if `process.outputs.data_changed == 'true'`
 - Builds Astro site: `npm run build` in `website/`
 - Deploys to GitHub Pages via `actions/deploy-pages`
-- Deployed URL: `https://michalfapso.github.io/vlk_uradne_tabule/`
+- Deployed URL: `https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/`
 
 ## Other Workflows
 

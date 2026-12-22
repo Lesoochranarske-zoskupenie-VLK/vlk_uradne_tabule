@@ -88,7 +88,7 @@ export const DocumentCardSummary = ({
 
           {hasGis && (
             <a
-              href={`https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://michalfapso.github.io/vlk_uradne_tabule/data/${docId}/gis.geojson&ext_crs=EPSG:4326`}
+              href={`https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/data/${docId}/gis.geojson&ext_crs=EPSG:4326`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}

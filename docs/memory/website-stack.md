@@ -4,7 +4,7 @@
 
 - **Astro 5.7.10** — static site generator (`output: 'static'`)
 - Base path: `/vlk_uradne_tabule/` (GitHub Pages repo name)
-- Site URL: `https://michalfapso.github.io`
+- Site URL: `https://lesoochranarske-zoskupenie-vlk.github.io`
 - Config: `website/astro.config.mjs`
 
 React components are rendered as **islands** (client-side hydration). Most page-level data

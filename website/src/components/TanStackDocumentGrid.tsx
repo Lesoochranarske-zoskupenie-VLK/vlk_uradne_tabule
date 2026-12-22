@@ -371,7 +371,7 @@ function DocumentGridContent({ initialData }: DocumentGridProps) {
           badges.push(
             <a 
               key="map-badge" 
-              href={`https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://michalfapso.github.io/vlk_uradne_tabule/data/${rowData.docId}/gis.geojson&ext_crs=EPSG:4326`}
+              href={`https://michalfapso.github.io/vlk_zonacia_tanap/?ext_url=https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/data/${rowData.docId}/gis.geojson&ext_crs=EPSG:4326`}
               target="_blank"
               onClick={(e) => e.stopPropagation()}
               className="px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded text-[9px] font-bold uppercase mb-1 inline-block shadow-sm border border-blue-200 hover:bg-blue-200 transition-colors cursor-pointer no-underline"

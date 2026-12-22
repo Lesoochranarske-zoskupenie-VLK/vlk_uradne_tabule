@@ -5,7 +5,7 @@ Tento projekt automaticky sleduje, analyzuje dokumenty z tabúľ okresných úra
 - https://www.minv.sk/?okresne-urady-klientske-centra
 
 Výsledky analýz sú zverejnené na webstránke:
-**[https://michalfapso.github.io/vlk_uradne_tabule/](https://michalfapso.github.io/vlk_uradne_tabule/)**
+**[https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/](https://lesoochranarske-zoskupenie-vlk.github.io/vlk_uradne_tabule/)**
 
 ---
 
