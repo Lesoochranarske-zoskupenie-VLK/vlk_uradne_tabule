@@ -6,6 +6,12 @@ import json
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROMPT_FILEPATH = os.path.join(SCRIPT_DIR, "analyze_text_document_prompt.md")
+LLM_MODEL = "anthropic/claude-haiku-5-5"
+
+def extract_json(answer: str) -> str:
+    """Vráti JSON objekt z odpovede, aj keď je obalený v ```json alebo má okolo text."""
+    start, end = answer.find("{"), answer.rfind("}")
+    return answer[start:end + 1] if 0 <= start < end else answer
 
 def analyze_text_document(text_content: str):
     """
@@ -21,15 +27,17 @@ def analyze_text_document(text_content: str):
         # Použi litellm na volanie LLM (napr. gpt-4o-mini alebo iný model)
         # Uisti sa, že máš nastavené API kľúče ako environmentálne premenné
         response = litellm.completion(
-            model="gemini/gemini-3-flash-preview", # gemini-2.5-flash
+            model=LLM_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            response_format={ "type": "json_object" }, # Požiadame o JSON výstup
-            # reasoning_effort="medium"
+            max_tokens=16000,
         )
 
         # Log cost and token usage
-        cost = litellm.completion_cost(completion_response=response)
-        print(f"LLM_cost: {json.dumps({'cost': cost})}")
+        try:  # litellm nemusí poznať cenu novšieho modelu
+            cost = litellm.completion_cost(completion_response=response)
+            print(f"LLM_cost: {json.dumps({'cost': cost})}")
+        except Exception as cost_error:
+            print(f"Info: cenu volania sa nepodarilo vypočítať: {cost_error}")
         
         usage = response.usage
         usage_info = {
@@ -46,7 +54,7 @@ def analyze_text_document(text_content: str):
         print(f"LLM_tokens: {json.dumps(usage_info)}")
 
         # Extrahuj obsah odpovede (mal by to byť JSON string)
-        analysis_result_str = response.choices[0].message.content
+        analysis_result_str = extract_json(response.choices[0].message.content or "")
         return analysis_result_str
 
     except Exception as e:

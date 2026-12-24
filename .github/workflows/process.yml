@@ -69,7 +69,7 @@ jobs:
         id: processing
         run: python -u analyzer/run_processing.py
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GIS_PROXY_URL: ${{ secrets.GIS_PROXY_URL }}
           GIS_PROXY_AUTH: ${{ secrets.GIS_PROXY_AUTH }}
           GOOGLE_GEOCODING_API_KEY: ${{ secrets.GOOGLE_GEOCODING_API_KEY }}

@@ -13,10 +13,7 @@ import json
 
 # Constants
 MIN_TEXT_LENGTH_THRESHOLD = 32
-# LLM_MODEL = "gemini/gemini-3-flash-preview"
-LLM_MODEL = "gemini/gemini-2.5-flash-lite"
-# LLM_MODEL = "gemini/gemini-3-pro-preview"
-# LLM_MODEL = "gemini/gemini-2.5-pro" # Lepsie pre rukou pisane dokumenty
+LLM_MODEL = "anthropic/claude-haiku-5-5"
 IMAGE_FORMAT = "png" # Format for image conversion
 IMAGE_DPI = 150 # Resolution for image conversion
 
@@ -67,11 +64,14 @@ def process_images_with_llm(images):
         })
 
     print(f"Info: Sending {len(images)} page images to {LLM_MODEL} for OCR.", file=sys.stderr)
-    response = litellm.completion(model=LLM_MODEL, messages=messages)
+    response = litellm.completion(model=LLM_MODEL, messages=messages, max_tokens=16000)
 
     # Log cost and token usage
-    cost = litellm.completion_cost(completion_response=response)
-    print(f"LLM_cost: {json.dumps({'cost': cost})}")
+    try:  # litellm nemusí poznať cenu novšieho modelu
+        cost = litellm.completion_cost(completion_response=response)
+        print(f"LLM_cost: {json.dumps({'cost': cost})}")
+    except Exception as cost_error:
+        print(f"Info: cenu volania sa nepodarilo vypočítať: {cost_error}")
     
     usage = response.usage
     usage_info = {
