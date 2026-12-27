@@ -7,6 +7,9 @@ on:
       download_artifact_locally:
         type: boolean
         default: false
+      max_doc_age_days:
+        type: string
+        default: ''
     outputs:
       data_changed:
         description: "Whether any data changes were committed"
@@ -69,6 +72,7 @@ jobs:
         id: processing
         run: python -u analyzer/run_processing.py
         env:
+          MAX_DOC_AGE_DAYS: ${{ inputs.max_doc_age_days }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GIS_PROXY_URL: ${{ secrets.GIS_PROXY_URL }}
           GIS_PROXY_AUTH: ${{ secrets.GIS_PROXY_AUTH }}

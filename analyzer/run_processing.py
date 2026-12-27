@@ -112,23 +112,36 @@ def main():
     else:
         # --- 4. Diffing a Filtrovanie podľa dátumu (skenovaním systému súborov) ---
         print(f"Skenujem existujúce dokumenty v {docs_output_dir}...")
+        # Hotový je len dokument s neprázdnym analysis.json; dokument so samotným
+        # priečinkom predtým zlyhal a treba ho skúsiť znova.
         existing_doc_ids = set()
+        analyzed_doc_ids = set()
         if os.path.exists(docs_output_dir):
             for root, dirs, files in os.walk(docs_output_dir):
-                for d in dirs:
-                    existing_doc_ids.add(d)
-        # print('existing_doc_ids:', existing_doc_ids)
+                existing_doc_ids.update(dirs)
+                if 'analysis.json' in files and os.path.getsize(os.path.join(root, 'analysis.json')) >= 10:
+                    analyzed_doc_ids.add(os.path.basename(root))
         
         new_documents = []
+        selected_doc_ids = set() # ten istý dokument je v novom aj starom zozname
         for doc in (unified_new + unified_old):
             doc_id = get_doc_id(doc['url'])
-            if doc_id and doc_id not in existing_doc_ids or FORCE_DOCUMENTS_REPROCESSING:
+            if not doc_id or doc_id in selected_doc_ids:
+                continue
+            done_ids = analyzed_doc_ids
+            # Bez platného dátumu by sa zlyhaný dokument skúšal donekonečna.
+            try:
+                datetime.strptime(doc.get('original_data', {}).get('datum') or '', '%Y-%m-%d')
+            except (ValueError, TypeError):
+                done_ids = existing_doc_ids
+            if doc_id not in done_ids or FORCE_DOCUMENTS_REPROCESSING:
+                selected_doc_ids.add(doc_id)
                 new_documents.append(doc)
         # print('new_documents:', [get_doc_id(doc['url']) for doc in new_documents])
         
-        print(f"Nájdených {len(new_documents)} nových dokumentov (ich docid zatiaľ nebolo spracované).")
+        print(f"Nájdených {len(new_documents)} nových dokumentov (ešte bez analýzy).")
 
-        DAYS_OLD_THRESHOLD = 7
+        DAYS_OLD_THRESHOLD = int(os.environ.get('MAX_DOC_AGE_DAYS') or 7)
         print(f"Filtrujem nové dokumenty podľa dátumu (max {DAYS_OLD_THRESHOLD} dní staré)...")
         threshold_date = datetime.now() - timedelta(days=DAYS_OLD_THRESHOLD)
         

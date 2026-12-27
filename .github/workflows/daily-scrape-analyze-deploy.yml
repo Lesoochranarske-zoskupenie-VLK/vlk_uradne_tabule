@@ -6,7 +6,12 @@ on:
     - cron: '0 18 * * *' # UTC timezone (18:00 UTC = 20:00 CEST)
 
   # Allow manual triggering of the workflow from the GitHub Actions tab
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      max_doc_age_days:
+        description: 'Analyzovať dokumenty staré najviac toľko dní (prázdne = 7)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -23,6 +28,7 @@ jobs:
     uses: ./.github/workflows/process.yml
     with:
       download_artifact_locally: true
+      max_doc_age_days: ${{ inputs.max_doc_age_days || '' }}
     secrets: inherit
 
   deploy:
