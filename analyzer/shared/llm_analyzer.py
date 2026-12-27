@@ -29,7 +29,7 @@ def analyze_text_document(text_content: str):
         response = litellm.completion(
             model=LLM_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=16000,
+            max_tokens=64000,  # dlhé zoznamy parciel sa do 16 000 nezmestili
         )
 
         # Log cost and token usage
